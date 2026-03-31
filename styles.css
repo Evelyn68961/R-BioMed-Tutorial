@@ -1,1 +1,60 @@
-/* css styles */
+/* Tool comparison cards */
+.tool-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.tool-card {
+  border: 1px solid #dee2e6;
+  border-radius: 10px;
+  padding: 20px;
+  background: #f8f9fa;
+  position: relative;
+}
+
+.tool-card-highlight {
+  border: 2px solid #4A90D9;
+  background: #EBF5FB;
+  box-shadow: 0 2px 8px rgba(74, 144, 217, 0.2);
+}
+
+.tool-badge {
+  position: absolute;
+  top: -10px;
+  right: 12px;
+  background: #4A90D9;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 10px;
+}
+
+.tool-card h4 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.tool-pros {
+  color: #2e7d32;
+  font-size: 0.9rem;
+}
+
+.tool-cons {
+  color: #c62828;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .tool-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.callout .callout-title-container {
+  font-size: 1.3rem;
+}
