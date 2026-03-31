@@ -1,0 +1,210 @@
+---
+title: "Why R for Biomedical Research?"
+subtitle: "The most widely used language in clinical research — and why you should learn it"
+---
+
+::: {.callout-tip appearance="simple"}
+## No installation needed!
+This entire tutorial runs **in your browser**. You'll write and execute real R code without installing anything.
+:::
+
+## The Problem
+
+You're reading a paper in *The Lancet*. You see a Kaplan-Meier survival curve, a forest plot, a beautifully formatted Table 1. You wonder: **how did they make that?**
+
+The answer, in most cases, is **R**.
+
+But if you've only used Excel or SPSS, the idea of writing code might feel intimidating. Here's the good news: R is designed for people who **aren't** software engineers. It was built *by* statisticians, *for* statisticians — and by extension, for anyone who works with data in healthcare and biomedical research.
+
+## Why Not Just Use Excel or SPSS?
+
+::: {.tool-cards}
+
+::: {.tool-card}
+#### 📊 Excel {.tool-header}
+
+[✓ Easy for small datasets]{.tool-pros}
+
+[✗ No survival analysis]{.tool-cons}\
+[✗ Not reproducible]{.tool-cons}\
+[✗ Prone to copy-paste errors]{.tool-cons}
+:::
+
+::: {.tool-card}
+#### 📈 SPSS {.tool-header}
+
+[✓ Point-and-click friendly]{.tool-pros}
+
+[✗ Expensive license]{.tool-cons}\
+[✗ Limited graphics]{.tool-cons}\
+[✗ Hard to customize]{.tool-cons}
+:::
+
+::: {.tool-card}
+#### 🐍 Python {.tool-header}
+
+[✓ Powerful & general-purpose]{.tool-pros}\
+[✓ Great for ML/AI]{.tool-pros}
+
+[✗ Less biostats tooling out-of-the-box]{.tool-cons}\
+[✗ Not standard in clinical research]{.tool-cons}
+:::
+
+::: {.tool-card .tool-card-highlight}
+[Recommended]{.tool-badge}
+
+#### 📉 R {.tool-header}
+
+[✓ Built for statistics]{.tool-pros}\
+[✓ Free & open source]{.tool-pros}\
+[✓ 20,000+ packages on CRAN]{.tool-pros}\
+[✓ Publication-quality plots]{.tool-pros}\
+[✓ FDA-accepted for submissions]{.tool-pros}
+:::
+
+:::
+
+## Who Uses R?
+
+::: {.callout-note icon=false}
+## 🏛️ The FDA Accepts R
+
+The R Consortium's Submissions Working Group has completed **5 successful pilot submissions** to the FDA using R — including tables, figures, data preparation, and even interactive Shiny applications. The FDA confirmed that R meets their standards for regulatory-grade statistical analysis.
+
+*"FDA does not require use of any specific software for statistical analyses."* — FDA Statistical Software Clarifying Statement
+:::
+
+::: {.callout-note icon=false}
+## 📰 Top Journals Use R
+
+Papers in **NEJM**, **The Lancet**, **JAMA**, and **BMJ** routinely use R for their statistical analyses and figures. The `ggplot2` package alone has been cited in over **100,000 publications**. When you see a beautifully styled survival curve or forest plot in a top journal, chances are it was made in R.
+:::
+
+::: {.callout-note icon=false}
+## 🌍 WHO & Public Health Agencies Use R
+
+The WHO, CDC, and public health agencies worldwide used R extensively during the COVID-19 pandemic — for dashboards, transmission modeling, and vaccine efficacy analyses. The `R Epidemics Consortium (RECON)` develops open-source R tools specifically for outbreak response.
+:::
+
+::: {.callout-note icon=false}
+## 🏥 Pharma & Biotech Use R
+
+Companies like Roche, Pfizer, Novartis, Eli Lilly, and Merck are part of the **pharmaverse** — a collaborative ecosystem of R packages built specifically for clinical trial analysis and regulatory submissions.
+:::
+
+
+## What You'll Be Able to Create
+
+By the end of this tutorial, you'll be able to produce analyses and figures like these — the same kinds you see in published clinical research:
+
+::: {.grid}
+
+::: {.g-col-12}
+
+### 📋 Table 1: Baseline Characteristics
+
+The standard demographics table found in every clinical paper.
+
+```
+|              | Drug (n=100) | Placebo (n=100) | p-value |
+|:-------------|:------------:|:---------------:|:-------:|
+| Age, mean±SD |   62.3±9.8   |    61.7±10.2    |  0.672  |
+| Female, n(%) |   48 (48%)   |    52 (52%)     |  0.571  |
+| BMI, mean±SD |  27.1±4.3    |    26.8±4.6     |  0.614  |
+| Smoking, n(%)                                           |
+|   Never      |   45 (45%)   |    43 (43%)     |  0.824  |
+|   Former     |   35 (35%)   |    37 (37%)     |         |
+|   Current    |   20 (20%)   |    20 (20%)     |         |
+```
+
+:::
+
+::: {.g-col-12}
+
+### 📊 Statistical Tests
+
+Comparing groups with confidence:
+
+```r
+# t-test: Does the drug lower blood pressure?
+t.test(sbp_change ~ treatment, data = trial)
+
+#> t = -3.42, df = 194.7, p-value = 0.0008
+#> mean in drug group:    -8.2 mmHg
+#> mean in placebo group: -2.1 mmHg
+#> 95% CI for difference: [-9.6, -2.6]
+```
+
+:::
+
+::: {.g-col-12}
+
+### 📈 Kaplan-Meier Survival Curves
+
+Visualizing time-to-event outcomes:
+
+```r
+# Fit survival curves
+fit <- survfit(Surv(time, event) ~ treatment, data = trial)
+plot(fit, col = c("steelblue", "tomato"),
+     xlab = "Months", ylab = "Survival Probability")
+legend("bottomleft", c("Drug", "Placebo"),
+       col = c("steelblue", "tomato"), lty = 1)
+```
+
+*You'll create real, interactive versions of these plots!*
+
+:::
+
+::: {.g-col-12}
+
+### 🔬 Regression Models
+
+Adjusting for confounders like a real clinical study:
+
+```r
+# Logistic regression: adverse event risk
+model <- glm(adverse_event ~ treatment + age + sex,
+             family = binomial, data = trial)
+exp(cbind(OR = coef(model), confint(model)))
+
+#>              OR   2.5%  97.5%
+#> treatment  2.14   1.08   4.32
+#> age        1.03   1.00   1.06
+#> sexM       0.87   0.44   1.71
+```
+
+:::
+
+:::
+
+
+## Your Learning Path
+
+This tutorial has 5 modules. Each builds on the last:
+
+```{mermaid}
+%%| fig-width: 9
+flowchart LR
+    M1["🟢 Module 1<br/>Getting Started<br/>Variables, vectors,<br/>data frames"]
+    M2["🔵 Module 2<br/>Clinical Data<br/>Read, clean,<br/>filter, summarize"]
+    M3["🟣 Module 3<br/>Biostatistics<br/>t-test, chi-square,<br/>regression"]
+    M4["🟠 Module 4<br/>Visualizations<br/>ggplot2, forest plots,<br/>KM curves"]
+    M5["🔴 Module 5<br/>Mini-Project<br/>Analyze a full<br/>clinical trial"]
+
+    M1 --> M2 --> M3 --> M4 --> M5
+
+    style M1 fill:#27AE60,color:#fff
+    style M2 fill:#3498DB,color:#fff
+    style M3 fill:#8E44AD,color:#fff
+    style M4 fill:#E67E22,color:#fff
+    style M5 fill:#E74C3C,color:#fff
+```
+
+Every lesson includes **live code cells** — you type R code, click Run, and see the output instantly. No installation. No setup. Just learning.
+
+
+::: {.callout-important}
+## Ready?
+Head to the first lesson: [**R Basics: Variables & Data Types →**](../module1/basics.qmd)
+:::
