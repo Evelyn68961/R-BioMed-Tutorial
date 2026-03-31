@@ -4,16 +4,18 @@ project:
 website:
   title: "R for Biomedical / Healthcare Research"
   navbar:
-    left:
-      - href: index.qmd
-        text: Home
-      - about.qmd
+      left:
+        - href: index.qmd
+          text: Home
+        - text: "Getting Started"
+          menu:
+            - module1/why-r.qmd
+        - href: demo.qmd
+          text: Demo
 
 format:
   html:
-    theme:
-      - cosmo
-      - brand
+    theme: cosmo
     css: styles.css
     toc: true
 
